@@ -144,3 +144,7 @@ export const updateInstallment = (studentId, installmentIndex, data) =>
   api.patch(`/payment-plans/${studentId}/installment/${installmentIndex}`, data);
 export const cancelPaymentPlan = (studentId) =>
   api.delete(`/payment-plans/${studentId}`);
+
+// Student fee history (archived entries, virtualized UI — issue #879)
+export const getStudentFeeHistory = (studentId, params = {}) =>
+  api.get(`/students/${studentId}/fee-history`, { params });
